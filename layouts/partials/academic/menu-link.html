@@ -1,0 +1,10 @@
+{{- $entry := .entry -}}
+{{- $active := eq .page.RelPermalink $entry.URL -}}
+{{- $ancestor := false -}}
+{{- with $entry.Page }}{{ $ancestor = .IsAncestor $.page }}{{ end -}}
+<a class="ui-nav-link{{ if or $active $ancestor }} is-active{{ end }}" href="{{ $entry.URL }}"
+  {{- if $active }} aria-current="page"{{ end -}}
+  {{- with $entry.Title }} title="{{ . }}"{{ end -}}
+  {{- if or (hasPrefix $entry.URL "https:") (hasPrefix $entry.URL "http:") }} target="_blank" rel="noopener"{{ end }}>
+  {{- $entry.Name | markdownify -}}
+</a>

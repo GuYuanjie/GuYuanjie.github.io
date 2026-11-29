@@ -1,0 +1,56 @@
+{{ define "main" }}
+  <article class="about-profile" aria-labelledby="about-name">
+    <header class="about-author">
+      <div class="about-person">
+        {{ with site.Params.author.image }}
+          {{ with resources.Get . }}
+            {{ $portrait := .Fill "272x272 webp q90" }}
+            <img class="about-avatar nozoom" src="{{ $portrait.RelPermalink }}" width="136" height="136" alt="">
+          {{ end }}
+        {{ end }}
+        <div class="about-identity">
+          <h1 id="about-name">{{ .Title | htmlEscape | replaceRE " ([(][^)]+[)])$" " <small lang=\"zh-Hans\">$1</small>" | safeHTML }}</h1>
+          {{ with .Params.role }}<p class="about-role">{{ . }}</p>{{ end }}
+          {{ with site.Params.author.headline }}<p class="about-affiliation">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      {{ with site.Params.author.links }}
+        {{ $labels := dict "google-scholar" "Google Scholar" "github" "GitHub" "orcid" "ORCID" "email" "Email" }}
+        <nav class="about-profiles" aria-label="Academic profiles and email">
+          {{ range . }}{{ range $kind, $url := . }}
+            <a href="{{ $url }}"><span aria-hidden="true">{{ partial "icon.html" $kind }}</span>{{ index $labels $kind | default (humanize $kind) }}</a>
+          {{ end }}{{ end }}
+        </nav>
+      {{ end }}
+      <details class="about-index" open>
+        <summary><span id="about-index-label">On this page</span><span aria-hidden="true">{{ partial "icon.html" "chevron-down" }}</span></summary>
+        {{ .TableOfContents | replaceRE "<nav " "<nav aria-labelledby=\"about-index-label\" " | safeHTML }}
+      </details>
+    </header>
+    <div class="about-reading">
+      <section class="about-intro" aria-labelledby="biography">
+        {{ .Summary }}
+      </section>
+      <div class="about-records">{{ .ContentWithoutSummary }}</div>
+      <footer class="about-footer">
+        <nav aria-label="More about Yuanjie Gu">
+          {{ with site.GetPage "/publication" }}<a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+          {{ with site.GetPage "/contact" }}<a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+        </nav>
+        <div class="ui-share">{{ partial "sharing-links.html" . }}</div>
+      </footer>
+    </div>
+  </article>
+  <script>
+    (() => {
+      const index = document.querySelector(".about-index");
+      const compact = matchMedia("(max-width: 48.999rem)");
+      function adapt() { index.open = !compact.matches; }
+      adapt();
+      compact.addEventListener("change", adapt);
+      index.addEventListener("click", event => {
+        if (compact.matches && event.target.closest("a[href^='#']")) index.open = false;
+      });
+    })();
+  </script>
+{{ end }}

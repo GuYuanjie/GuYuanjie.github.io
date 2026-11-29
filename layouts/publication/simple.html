@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <article class="pub-page">
+    <header class="ui-page-head">
+      {{ if .Params.showBreadcrumbs | default site.Params.article.showBreadcrumbs }}
+        {{ partial "breadcrumbs.html" . }}
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="pub-content">{{ .Content }}</div>
+    <footer class="pub-footer ui-share">{{ partial "sharing-links.html" . }}</footer>
+  </article>
+{{ end }}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <article class="research-page research-index">
+    <header class="research-intro ui-page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="research-lead">{{ .Description }}</p>
+    </header>
+    <nav aria-label="Research areas" class="area-index">
+      {{ range .Sections.ByWeight }}
+        {{ $work := index site.Data.research_figures .Params.relatedWork }}
+        {{ $anchor := .Params.overviewAnchor | default (anchorize .Title) }}
+        <div class="area-row">
+          <a class="area-entry" href="{{ .RelPermalink }}" aria-labelledby="{{ $anchor }}">
+            <span class="area-plate">
+              <img src="{{ printf "images/research/areas/%s" .Params.illustration.file | relURL }}" width="720" height="480" alt="{{ .Params.illustration.alt }}" decoding="async">
+            </span>
+            <div class="area-copy">
+              <h2 id="{{ $anchor }}">{{ .Title }} <span lang="zh-Hans">{{ .Params.nativeTitle }}</span></h2>
+              <p>{{ .Description }}</p>
+            </div>
+          </a>
+          <a class="area-source" href="https://doi.org/{{ $work.doi }}">
+            <span class="area-source-label">Related work <span aria-hidden="true">{{ partial "icon.html" "link" }}</span></span>
+            <strong>{{ $work.project | default $work.title }}</strong>
+            <span><cite>{{ $work.journal }}</cite> ({{ $work.year }})</span>
+          </a>
+        </div>
+      {{ end }}
+    </nav>
+    <footer class="research-footer">
+      {{ with site.GetPage "/publication" }}<a href="{{ .RelPermalink }}">All publications <span aria-hidden="true">→</span></a>{{ end }}
+    </footer>
+  </article>
+{{ end }}

@@ -5,29 +5,30 @@ weight = 10
 
 [[main]]
 name = "Research"
-pageRef = "research"
+pageRef = "/research"
+title = "Research overview"
 weight = 20
+
+[[main]]
+name = "Cognitive Intelligence"
+parent = "Research"
+pageRef = "/research/all-optical-neuromodulation"
+weight = 21
 
 [[main]]
 name = "Computational Imaging"
 parent = "Research"
 pageRef = "/research/computational-imaging"
-weight = 21
-
-[[main]]
-name = "Neuromodulation"
-parent = "Research"
-pageRef = "/research/all-optical-neuromodulation"
 weight = 22
 
 [[main]]
-name = "AI‑assisted Medical Analysis & Diagnostics"
+name = "Intelligent Healthcare"
 parent = "Research"
 pageRef = "/research/medical-imaging"
 weight = 23
 
 [[main]]
-name = "Publication"
+name = "Publications"
 pageRef = "publication"
 weight = 30
 

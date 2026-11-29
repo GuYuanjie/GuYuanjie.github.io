@@ -1,0 +1,86 @@
+{{ define "main" }}
+  <article class="research-page research-direction">
+    <header class="research-intro ui-page-head">
+      <a class="research-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> All research areas</a>
+      <h1>{{ .Title }} <span lang="zh-Hans">{{ .Params.nativeTitle }}</span></h1>
+      <p class="research-lead">{{ .Description }}</p>
+    </header>
+    <div class="research-reading">
+      <aside class="research-contents" aria-label="Section navigation">
+        <details class="research-contents-inner" open>
+          <summary>
+            <span aria-hidden="true">{{ partial "icon.html" "list" }}</span>
+            On this page
+            <span class="contents-chevron" aria-hidden="true">{{ partial "icon.html" "chevron-down" }}</span>
+          </summary>
+          {{ .TableOfContents }}
+          {{ with .Params.selectedPapers }}<a class="contents-papers" href="#selected-publications">Selected publications</a>{{ end }}
+        </details>
+      </aside>
+      <div class="research-column">
+        <div class="research-prose">{{ .Content }}</div>
+        {{ with .Params.selectedPapers }}
+          <section class="direction-papers" aria-labelledby="selected-publications">
+            <h2 id="selected-publications">Selected publications</h2>
+            <ul>
+              {{ range . }}
+                {{ range where site.Data.publications "doi" (lower .) }}
+                  <li>
+                    <div class="direction-paper-meta"><cite>{{ .venue }}</cite> · {{ .year }}</div>
+                    <a class="direction-paper-title" href="https://doi.org/{{ .doi }}">{{ .title }}</a>
+                    {{ if or .code .data }}
+                      <div class="direction-paper-resources">
+                        {{ with .code }}<a href="{{ . }}"><span aria-hidden="true">{{ partial "icon.html" "code" }}</span>Code</a>{{ end }}
+                        {{ with .data }}<a href="{{ . }}"><span aria-hidden="true">{{ partial "icon.html" "download" }}</span>Data</a>{{ end }}
+                      </div>
+                    {{ end }}
+                  </li>
+                {{ end }}
+              {{ end }}
+            </ul>
+          </section>
+        {{ end }}
+      </div>
+    </div>
+    <nav class="research-footer" aria-label="Other research areas">
+      {{ range where .Parent.Sections.ByWeight "RelPermalink" "ne" .RelPermalink }}
+        <a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>
+      {{ end }}
+    </nav>
+    <script>
+      (() => {
+        const contents = document.querySelector(".research-contents-inner");
+        const compact = window.matchMedia("(max-width: 48rem)");
+        function setContentsLayout() { contents.open = !compact.matches; }
+        setContentsLayout();
+        compact.addEventListener("change", setContentsLayout);
+
+        const links = Array.from(document.querySelectorAll(".research-contents a[href^='#']"));
+        const anchors = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+        let active = -1;
+        let frame = 0;
+        function updateCurrentSection() {
+          frame = 0;
+          let current = 0;
+          anchors.forEach((anchor, i) => {
+            if (anchor && anchor.getBoundingClientRect().top <= 96) current = i;
+          });
+          const page = document.documentElement;
+          if (page.scrollTop > 0 && page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+            current = links.length - 1;
+          }
+          if (current === active) return;
+          active = current;
+          links.forEach((link, i) => {
+            if (i === current) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        function scheduleUpdate() { if (!frame) frame = requestAnimationFrame(updateCurrentSection); }
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+        updateCurrentSection();
+      })();
+    </script>
+  </article>
+{{ end }}

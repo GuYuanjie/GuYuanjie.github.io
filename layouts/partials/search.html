@@ -1,0 +1,11 @@
+<dialog class="ui-search-dialog" id="search-wrapper" aria-label="{{ i18n "search.input_placeholder" }}" data-url="{{ site.Home.RelPermalink }}">
+  <div id="search-modal">
+    <header class="ui-search-head">
+      <span aria-hidden="true">{{ partial "icon.html" "search" }}</span>
+      <input type="search" id="search-query" autocomplete="off" autofocus aria-label="{{ i18n "search.input_placeholder" }}" placeholder="Project, paper, DOI or keyword">
+      <button class="ui-icon-button" type="button" id="close-search-button" aria-label="{{ i18n "search.close_button_title" }}" title="{{ i18n "search.close_button_title" }}">{{ partial "icon.html" "xmark" }}</button>
+    </header>
+    <p class="ui-search-status" role="status"></p>
+    <ul id="search-results"></ul>
+  </div>
+</dialog>

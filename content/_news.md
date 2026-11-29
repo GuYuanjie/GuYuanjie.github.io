@@ -1,17 +1,28 @@
 ---
-title: "Latest News"
+title: "News"
 headless: true
-date: 2026-01-07
+date: 2025-10-12
+lastmod: 2026-11-16
+_build:
+  render: never
+  list: never
 ---
-### 2026-04-01 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-xs border border-blue-200">Top Intern</span>
-- Joined Alibaba Group's *DAMO Academy* as a research intern! 🎉
-### 2026-03-10 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-xs border border-blue-200">Top Journal</span>
-- A paper has been accpeted by *Science Advances*! 🎉🎉🎉
-### 2026-01-01 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-xs border border-blue-200">Funding</span>
-- Granted the National Natural Science Foundation of China (NSFC) - Youth Student Foundational Research Project! 🎉🎉🎉
-### 2025-11-19 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-green-100 text-green-700 text-xs border border-green-200">Top Journal</span>
-- A paper has been accepted by *Nature Communications*! 🎉🎉🎉
-### 2025-10-12 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-red-100 text-red-700 text-xs border border-red-200">Award</span>
-- Won the National Scholarship for Doctoral Students! 🎉
-### 2025-01-01 <span class="ml-2 px-1.5 py-0.5 rounded-md bg-yellow-100 text-yellow-700 text-xs border border-yellow-200">Talents Scheme</span>
-- Won the Young Elite Scientists Sponsorship Program by CAST - Special Initative for Doctoral Students! 🎉🎉🎉
+
+### October 2026
+
+- Our review on generalizable neural decoding appeared in *npj Biomedical Innovations*. [Read the review](https://doi.org/10.1038/s44385-026-00119-0).
+- In *npj Imaging*, we discussed how models trained on natural images can be adapted to microscopy. [Read the perspective](https://doi.org/10.1038/s44303-026-00200-8).
+
+### April 2026
+
+- *Science Advances* published VALID, our method for learning to denoise a three-dimensional optical scan from the scan itself. [Paper](https://doi.org/10.1126/sciadv.ady9194) · [Code](https://github.com/FDU-donglab/VALID)
+- I joined Alibaba DAMO Academy as a research intern.
+
+### January 2026
+
+- My NSFC project on all-optical closed-loop neuromodulation began. [Project details]({{< relref "/research/all-optical-neuromodulation" >}}#from-optical-readout-to-feedback)
+
+### October 2025
+
+- *Nature Communications* published FAST, our real-time denoiser for high-speed neural imaging. [Paper](https://doi.org/10.1038/s41467-025-64681-8) · [Code](https://github.com/FDU-donglab/FAST)
+- I received the National Scholarship for Doctoral Students.

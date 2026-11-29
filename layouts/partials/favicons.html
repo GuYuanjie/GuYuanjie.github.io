@@ -1,0 +1,10 @@
+{{ with $source := resources.Get "img/apple-touch-icon.png" }}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ $source.RelPermalink }}">
+  {{ range slice 16 32 }}
+    {{ $icon := $source.Resize (printf "%dx%d png" . .) }}
+    <link rel="icon" type="image/png" sizes="{{ . }}x{{ . }}" href="{{ $icon.RelPermalink }}">
+  {{ end }}
+  {{ $manifest := dict "name" site.Title "short_name" site.Params.Author.name "icons" (slice (dict "src" .RelPermalink "sizes" "180x180" "type" "image/png")) "theme_color" "#ffffff" "background_color" "#ffffff" "display" "standalone" }}
+  {{ $manifestFile := resources.FromString "site-icons.webmanifest" ($manifest | jsonify) }}
+  <link rel="manifest" href="{{ $manifestFile.RelPermalink }}">
+{{ end }}

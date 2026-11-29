@@ -1,0 +1,24 @@
+{{ with .Params.selectedResearch }}
+  <section class="home-section" aria-labelledby="selected-research">
+    <header class="section-heading">
+      <h2 id="selected-research">Selected research</h2>
+      <a class="section-link" href="{{ (site.GetPage "/publication").RelPermalink }}">All publications <span aria-hidden="true">→</span></a>
+    </header>
+    <ul class="research-cards">
+      {{ range . }}
+        {{ $figure := index site.Data.research_figures . }}
+        {{ $topic := site.GetPage (printf "/research/%s" $figure.topic) }}
+        <li>
+          <a class="paper-card" href="{{ $topic.RelPermalink }}#{{ $figure.anchor }}">
+            <span class="paper-preview"><img class="nozoom" src="{{ printf "images/research/%s" $figure.thumbnail | relURL }}" alt="{{ $figure.thumbnailAlt }}" loading="lazy" decoding="async"></span>
+            <div class="paper-info">
+              <span class="paper-citation"><span>{{ $figure.journal }}</span> <span aria-hidden="true">·</span> <time>{{ $figure.year }}</time></span>
+              <h3 class="paper-name"><span data-project-title="{{ $figure.anchor }}">{{ $figure.project | default $figure.title }}</span> <span class="paper-action" aria-hidden="true">{{ partial "icon.html" "chevron-down" }}</span></h3>
+              {{ if $figure.project }}<span class="paper-description">{{ $figure.title }}</span>{{ end }}
+            </div>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

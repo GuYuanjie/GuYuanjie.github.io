@@ -1,0 +1,61 @@
+{{ $page := . }}
+<div class="ui-header-space" aria-hidden="true"></div>
+<header class="ui-masthead{{ if not .IsHome }} bg-neutral dark:bg-neutral-800{{ end }}">
+  <div id="menu-blur" class="absolute opacity-0 inset-x-0 top-0 h-full single_hero_background nozoom bg-neutral dark:bg-neutral-800"></div>
+  <div class="ui-header-bar">
+    <a class="ui-brand" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+      {{ with site.Params.logo }}{{ with resources.Get . }}<img class="logo nozoom" alt="" src="{{ .RelPermalink }}" width="28" height="28">{{ end }}{{ end }}
+      <span>{{ site.Title | markdownify }}</span>
+    </a>
+    <nav class="ui-desktop-nav" aria-label="Main navigation">
+      <ul class="ui-nav-list">
+        {{ range site.Menus.main }}
+          <li class="ui-nav-item">
+            {{ partial "academic/menu-link.html" (dict "page" $page "entry" .) }}
+            {{ if .HasChildren }}
+              <details class="ui-submenu">
+                <summary aria-label="{{ .Name }} sections">{{ partial "icon.html" "chevron-down" }}</summary>
+                <ul class="ui-nav-panel">
+                  {{ range .Children }}<li>{{ partial "academic/menu-link.html" (dict "page" $page "entry" .) }}</li>{{ end }}
+                </ul>
+              </details>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+    <div class="ui-toolbar">
+      {{ if site.Params.enableSearch }}
+        <button class="ui-icon-button ui-search-trigger" type="button" id="search-button" aria-label="Search" aria-haspopup="dialog" title="{{ i18n "search.open_button_title" }}">
+          {{ partial "icon.html" "search" }}<kbd aria-hidden="true">/</kbd>
+        </button>
+      {{ end }}
+      {{ if site.Params.footer.showAppearanceSwitcher }}
+        <button class="ui-icon-button" type="button" id="appearance-switcher" aria-label="Dark mode switcher" title="Switch appearance">
+          <span class="ui-day-icon">{{ partial "icon.html" "moon" }}</span>
+          <span class="ui-night-icon">{{ partial "icon.html" "sun" }}</span>
+        </button>
+      {{ end }}
+      <details class="ui-mobile-nav">
+        <summary class="ui-icon-button" aria-label="Main navigation">{{ partial "icon.html" "bars" }}</summary>
+        <nav class="ui-nav-panel" aria-label="Mobile navigation">
+          <ul>
+            {{ range site.Menus.main }}
+              <li>
+                {{ partial "academic/menu-link.html" (dict "page" $page "entry" .) }}
+                {{ if .HasChildren }}<ul class="ui-mobile-children">
+                  {{ range .Children }}<li>{{ partial "academic/menu-link.html" (dict "page" $page "entry" .) }}</li>{{ end }}
+                </ul>{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+{{ $blur := resources.Get "js/background-blur.js" | minify | fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
+<script src="{{ $blur.RelPermalink }}" integrity="{{ $blur.Data.Integrity }}" data-blur-id="menu-blur" data-scroll-divisor="48"></script>
+{{ with resources.Get "js/site-nav.js" }}{{ $js := . | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

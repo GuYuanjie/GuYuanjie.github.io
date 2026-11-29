@@ -1,0 +1,38 @@
+.fast-movie {
+  margin: 1rem 0 1.4rem;
+}
+.fast-movie video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: .3rem;
+}
+.fast-movie figcaption {
+  margin-top: .55rem;
+  color: var(--ui-muted);
+  font-size: .88rem;
+  line-height: 1.48;
+}
+.fast-movie-heading, .fast-movie-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fast-movie-heading { justify-content: space-between; gap: .15rem .8rem; }
+.fast-movie-heading strong { color: var(--ui-ink); font-size: .96rem; }
+.fast-movie-steps { gap: .3rem; }
+.fast-movie-steps[hidden] { display: none; }
+.fast-movie-steps button {
+  padding: .25rem .4rem;
+  min-height: 2rem;
+  border-radius: .25rem;
+  color: var(--ui-accent);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.fast-movie-steps button:is(:hover, :focus-visible) { background: var(--ui-soft); }
+.fast-movie-steps button:focus-visible { outline: 2px solid var(--ui-accent); }
+.research-prose .fast-movie figcaption p { font-size: inherit; margin: .2rem 0 0; }
+.research-prose .fast-movie figcaption .fast-movie-credit { font-size: .8rem; }

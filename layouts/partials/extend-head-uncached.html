@@ -1,0 +1,34 @@
+{{ if .IsHome }}
+  {{ $styles := slice (resources.Get "css/home.css") (resources.Get "css/home-news.css") | resources.Concat "css/academic-home.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{ else if eq .Section "aboutme" }}
+  {{ $styles := resources.Get "css/about.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{ else if eq .Section "research" }}
+  {{ $styles := resources.Get "css/research.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+  {{ range slice "valid-compare" "segcofusion-views" "fast-video" }}
+    {{ if $.HasShortcode . }}
+      {{ with resources.Get (printf "css/%s.css" .) }}
+        {{ $component := . | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $component.RelPermalink }}" integrity="{{ $component.Data.Integrity }}">
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ else if eq .Section "publication" }}
+  {{ with resources.Get "css/publications.css" }}
+    {{ $styles := . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+  {{ end }}
+{{ end }}
+{{ if or .IsHome (eq .Layout "direction") }}
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      .project-transition { view-transition-name: none; scroll-behavior: auto; }
+      [data-project-heading] { display: inline-block; }
+      ::view-transition-group(research-project-title) { animation-duration: 240ms; animation-timing-function: ease-out; }
+    }
+  </style>
+  {{ with resources.Get "js/project-transition.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}
+{{ end }}

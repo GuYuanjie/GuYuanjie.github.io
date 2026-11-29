@@ -1,0 +1,72 @@
+<p class="pub-legend"><sup>†</sup> Equal contribution.</p>
+<div id="publication-list">
+{{ $selectedDOIs := slice }}
+{{ range site.Home.Params.selectedResearch }}
+  {{ $selectedDOIs = $selectedDOIs | append (index site.Data.research_figures .).doi }}
+{{ end }}
+{{ $author := site.Params.author.name }}
+{{ $leadPapers := slice }}
+{{ $otherPapers := slice }}
+{{ range site.Data.publications }}
+  {{ if in (first (int (.equal | default 1)) .authors) $author }}
+    {{ $leadPapers = $leadPapers | append (merge . (dict "sortDate" (.published | default (string .year)))) }}
+  {{ else }}
+    {{ $otherPapers = $otherPapers | append . }}
+  {{ end }}
+{{ end }}
+{{ $leadPapers = sort $leadPapers "sortDate" "desc" }}
+{{ $ordered := slice }}
+{{ range .Page.Params.leadVenueGroups }}
+  {{ $ordered = $ordered | append (where $leadPapers "venue" "in" .) }}
+  {{ $leadPapers = where $leadPapers "venue" "not in" . }}
+{{ end }}
+{{ $ordered = $ordered | append (where $leadPapers "kind" "ne" "Preprint") }}
+{{ $ordered = $ordered | append (where $leadPapers "kind" "eq" "Preprint") }}
+{{ range $ordered | append $otherPapers }}
+  {{ $paper := . }}
+  {{ $doiURL := printf "https://doi.org/%s" .doi }}
+  <article class="pub-card" id="{{ .key }}" data-year="{{ .year }}" data-kind="{{ lower .kind }}" data-selected="{{ in $selectedDOIs .doi }}" data-doi="{{ .doi }}" data-keywords="{{ .keywords | default "" }}"{{ with .code }} data-code="true"{{ end }}{{ with .data }} data-data="true"{{ end }}>
+    <div class="pub-context">
+      <span class="pub-year">{{ .year }}</span>
+      <span>{{ .kind }}</span>
+      {{ with index site.Data.scholar_snapshot.items (lower .doi) }}<span>Cited {{ . }} {{ if eq (int .) 1 }}time{{ else }}times{{ end }}</span>{{ end }}
+    </div>
+    <div class="pub-record">
+      <h2><a href="{{ $doiURL }}">{{ .title }}</a></h2>
+      <p class="pub-authors">
+        {{- range $i, $name := .authors -}}
+          {{ if $i }}, {{ end }}{{ if eq $name $author }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ if lt $i (int ($paper.equal | default 0)) }}<sup>†</sup>{{ end }}
+        {{- end -}}
+      </p>
+      <p class="pub-venue"><cite>{{ .venue }}</cite>{{ with .volume }} <b>{{ . }}</b>{{ end }}{{ with .issue }}({{ . }}){{ end }}{{ with .pages }}, {{ replace . "-" "–" }}{{ end }}.{{ with .online }} First published online {{ time.Format "2 January 2006" . }}.{{ end }}</p>
+      <div class="pub-actions">
+        <a href="{{ $doiURL }}"><span aria-hidden="true">{{ partial "icon.html" "link" }}</span>DOI</a>
+        {{ with .fullText }}<a href="{{ . }}">Full text</a>{{ end }}
+        {{ with .pmid }}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ . }}/">PubMed</a>{{ end }}
+        {{ with .code }}<a href="{{ . }}"><span aria-hidden="true">{{ partial "icon.html" "code" }}</span>Code</a>{{ end }}
+        {{ with .data }}<a href="{{ . }}">Archive</a>{{ end }}
+        {{ with .preprint }}<a href="{{ . }}">Preprint</a>{{ end }}
+        {{ range site.Data.research_figures }}
+          {{ if eq .doi $paper.doi }}
+            <a href="{{ (site.GetPage (printf "/research/%s" .topic)).RelPermalink }}#{{ .anchor }}">{{ if .image }}View figure{{ else }}View project{{ end }}</a>
+          {{ end }}
+        {{ end }}
+        {{ $bibType := "article" }}
+        {{ $venueField := "journal" }}
+        {{ if eq .kind "Preprint" }}{{ $bibType = "misc" }}{{ $venueField = "howpublished" }}{{ end }}
+        {{ if and (eq .kind "Conference paper") (not .volume) }}{{ $bibType = "inproceedings" }}{{ $venueField = "booktitle" }}{{ end }}
+        {{ $venue := replace .venue "&" "\\&" }}
+        {{ $bib := printf "@%s{%s,\n  title = {{%s}},\n  author = {%s},\n  %s = {%s},\n  year = {%v}" $bibType .key .title (delimit .authors " and ") $venueField $venue .year }}
+        {{ with .volume }}{{ $bib = printf "%s,\n  volume = {%s}" $bib . }}{{ end }}
+        {{ with .issue }}{{ $bib = printf "%s,\n  number = {%s}" $bib . }}{{ end }}
+        {{ with .pages }}{{ $bib = printf "%s,\n  pages = {%s}" $bib (replace . "-" "--") }}{{ end }}
+        <details class="pub-bib">
+          <summary>BibTeX <span aria-hidden="true">{{ partial "icon.html" "chevron-down" }}</span></summary>
+          <pre><code>{{ printf "%s,\n  doi = {%s}\n}" $bib .doi }}</code></pre>
+          <button hidden type="button" class="pub-copy">Copy BibTeX</button><span role="status"></span>
+        </details>
+      </div>
+    </div>
+  </article>
+{{ end }}
+</div>

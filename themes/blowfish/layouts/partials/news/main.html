@@ -1,4 +1,4 @@
-{{ $newsPage := site.GetPage "_news.md" }}
+{{ with site.GetPage "_news.md" }}
 
 <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 mb-12">
   <div class="flex items-center mb-6">
@@ -7,21 +7,16 @@
       Latest News
     </h2>
     <span class="ml-auto text-xs font-mono px-2 py-1 rounded bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400">
-      Last updated: {{ if $newsPage }}{{ $newsPage.Lastmod.Format "2006-01-02" }}{{ else }}N/A{{ end }}
+      Last updated: {{ .Lastmod.Format "2006-01-02" }}
     </span>
   </div>
 
-  {{ if $newsPage }}
+
     <div class="github-feed-container relative p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 shadow-sm max-h-[600px] overflow-y-auto">
       <article class="prose dark:prose-invert max-w-none">
-        {{ $newsPage.Content }}
+        {{ .Content }}
       </article>
     </div>
-  {{ else }}
-    <div class="p-4 rounded-lg bg-red-50 text-red-600 border border-red-200">
-      ⚠️ 请在 content 目录下创建 <code>_news.md</code> 文件并设置 <code>headless: true</code>
-    </div>
-  {{ end }}
 </section>
 
 <style>
@@ -104,3 +99,4 @@
     margin-bottom: 0;
   }
 </style>
+{{ end }}

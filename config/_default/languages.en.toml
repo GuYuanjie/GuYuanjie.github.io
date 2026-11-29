@@ -8,19 +8,17 @@ title = "Yuanjie's Home"
   isoCode = "en"
   rtl = false
   logo = "img/IMG_202512162268_50x50.png"
-  description = "My awesome website"
-  copyright = "Global visitor map"
-  dateFormat = "2 January 2026"
+  description = "Yuanjie Gu’s research on computational microscopy, all-optical neuromodulation and AI-assisted medical imaging at Fudan University."
+  dateFormat = "2 January 2006"
 
 [params.author]
   name = "Yuanjie Gu"
   image = "img/avatar.png"
   headline = "Fudan University"
-  bio = "Yuanjie Gu is a Ph.D. Candidate at Fudan University, jointly cultivated at Tsinghua University, and is a research intern at DAMO Academy."
-   links = [
-     { google = "https://scholar.google.com/citations?user=DN4ZT7YAAAAJ&hl=zh-CN" },
-     { github = "https://github.com/guyuanjie" },
-     { orcid = "https://orcid.org/0000-0003-3099-8724" },
-     { researchgate = "https://www.researchgate.net/profile/username" },
-     { email = "mailto:yuanjie_gu@163.com" }
-   ]
+  bio = "I’m a PhD candidate in biomedical engineering at Fudan University, with joint training at Tsinghua University and a research internship at DAMO Academy. I develop learning methods for biomedical imaging."
+  links = [
+    { google-scholar = "https://scholar.google.com/citations?user=Rwo6E8YAAAAJ&hl=zh-CN" },
+    { github = "https://github.com/GuYuanjie" },
+    { orcid = "https://orcid.org/0000-0003-3099-8724" },
+    { email = "mailto:yuanjie_gu@163.com" }
+  ]

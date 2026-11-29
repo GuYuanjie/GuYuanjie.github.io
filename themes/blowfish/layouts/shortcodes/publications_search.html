@@ -1,26 +1,24 @@
-<!-- 搜索和筛选容器 -->
-<div class="pub-controls">
-    <!-- 搜索框 -->
-    <div class="search-wrapper">
-        <i class="fas fa-search search-icon"></i>
-        <input type="text" id="searchInput" class="search-input" 
-               placeholder="Search by title, author, venue, or keywords..." 
-               aria-label="Search publications">
+<div class="pub-controls" hidden>
+  <div class="pub-search">
+    <label for="publication-query">Search publications</label>
+    <span class="pub-input">
+      <span aria-hidden="true">{{ partial "icon.html" "search" }}</span>
+      <input id="publication-query" type="search" placeholder="Title, author, journal, or keyword" aria-controls="publication-list">
+    </span>
+  </div>
+  <div class="pub-filters" role="group" aria-label="Filter publications">
+    <div class="pub-filter-set"><button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="selected" aria-pressed="false">Selected</button>
+    <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button></div>
+    <div class="pub-filter-set">
+    {{ range sort (uniq (apply site.Data.publications "index" "." "year")) "value" "desc" }}
+      <button type="button" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+    {{ end }}
     </div>
-
-    <!-- 筛选按钮 -->
-    <div class="filter-group" id="filterContainer">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="selected">⭐Selected</button>
-        <button class="filter-btn" data-filter="2026">2026</button>
-        <button class="filter-btn" data-filter="2025">2025</button>
-        <button class="filter-btn" data-filter="2024">2024</button>
-        <button class="filter-btn" data-filter="2023">2023</button>
-        <button class="filter-btn" data-filter="2022">2022</button>
+    <div class="pub-filter-set" role="group" aria-label="Available resources">
+      <button type="button" data-resource="code" aria-pressed="false">With code</button>
+      <button type="button" data-resource="data" aria-pressed="false">With data</button>
     </div>
-    
-    <!-- 结果统计 -->
-    <div class="results-count">
-        <span id="visibleCount">0</span> publications shown
-    </div>
+  </div>
+  <p class="pub-result" role="status"><span id="publication-count">{{ len site.Data.publications }}</span> shown</p>
 </div>

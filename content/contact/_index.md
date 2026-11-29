@@ -1,20 +1,22 @@
 ---
 title: "Contact"
-description: "Get in touch for research, collaboration, or media inquiries."
-layout: "simple"
-showTableOfContents: false
+description: "Email addresses and academic profiles for Yuanjie Gu at Fudan University."
+layout: "dossier"
+showSharingLinks: false
 ---
 
-{{< lead >}}
-Get in touch — whether it’s research collaboration, project work, internships, or a quick hello. I typically reply within **24 hours** on business days.
-Your information will only be used to respond to this inquiry and will not be published or used for other purposes.
-{{< /lead >}}
+**Yuanjie Gu**  
+College of Biomedical Engineering  
+Fudan University · Shanghai, China
 
----
+<!--more-->
 
-### FAQ
-- Q: When will I get a reply?  
-  A: Typically within 24 hours on business days.
+## Research correspondence
 
+**[guyj23@m.fudan.edu.cn](mailto:guyj23@m.fudan.edu.cn)**
 
+Alternate email · [yuanjie_gu@163.com](mailto:yuanjie_gu@163.com)
 
+## Profiles
+
+[{{< icon "google-scholar" >}} Google Scholar](https://scholar.google.com/citations?user=Rwo6E8YAAAAJ) [{{< icon "orcid" >}} ORCID](https://orcid.org/0000-0003-3099-8724) [{{< icon "github" >}} GitHub](https://github.com/GuYuanjie)

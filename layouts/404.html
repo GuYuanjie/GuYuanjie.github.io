@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <article class="ui-error">
+    <header class="ui-page-head"><h1>{{ i18n "error.404_title" | emojify }}</h1></header>
+    <p class="ui-error-code">{{ i18n "error.404_error" | emojify }}</p>
+    <p>{{ i18n "error.404_description" | emojify }}</p>
+    <a class="ui-return-link" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> {{ site.Title | markdownify }}</a>
+  </article>
+{{ end }}

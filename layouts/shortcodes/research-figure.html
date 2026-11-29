@@ -1,0 +1,20 @@
+{{- $id := .Get 0 -}}
+{{- $figure := index site.Data.research_figures $id -}}
+{{- with $figure.image -}}
+{{- $image := printf "images/research/%s" . | relURL -}}
+{{- $size := images.Config (printf "static/images/research/%s" .) -}}
+<figure class="paper-figure">
+  <a class="paper-figure-image" href="{{ $image }}">
+    <img class="nozoom" src="{{ $image }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ $figure.alt | default $figure.caption }}" loading="lazy" decoding="async">
+    <span class="figure-expand" aria-hidden="true">{{ partial "icon.html" "expand" }}</span>
+    <span class="sr-only">Open full-size image</span>
+  </a>
+  <figcaption>
+    <p class="paper-figure-caption">{{ $figure.caption }}</p>
+    <p class="paper-figure-credit">
+      {{ $figure.authors }}, <a href="https://doi.org/{{ $figure.doi }}"><cite>{{ $figure.journal }}</cite> ({{ $figure.year }})</a>{{ with $figure.figure }}, Fig. {{ . }}{{ end }}{{ with $figure.source }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}{{ with $figure.license }} · <a rel="license" href="https://creativecommons.org/licenses/{{ . }}/4.0/">CC {{ upper . }} 4.0</a>{{ end }}.
+      {{ with $figure.thumbnailCredit }}{{ . | markdownify }}{{ end }}
+    </p>
+  </figcaption>
+</figure>
+{{- end -}}

@@ -1,0 +1,10 @@
+{{ with site.GetPage "_news.md" }}
+  <section class="home-section" aria-labelledby="latest-news">
+    <header class="section-heading">
+      <h2 id="latest-news">Latest news</h2>
+    </header>
+    <div class="home-news-list">
+      {{ .Content }}
+    </div>
+  </section>
+{{ end }}

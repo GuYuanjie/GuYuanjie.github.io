@@ -3,7 +3,6 @@ defaultAppearance = "light"
 autoSwitchAppearance = true
 enableSearch = true
 enableCodeCopy = true
-mainSections = [ "posts" ]
 firebase = { }
 fathomAnalytics = { }
 verification = { }
@@ -20,12 +19,6 @@ showScrollToTop = true
 [homepage]
 layout = "background"
 homepageImage = "img/background.svg"
-showRecent = false
-showRecentItems = 3
-showMoreLink = true
-showMoreLinkDest = "/blowfish_artist/posts"
-cardView = true
-cardViewScreenWidth = false
 layoutBackgroundBlur = true
 
 [article]

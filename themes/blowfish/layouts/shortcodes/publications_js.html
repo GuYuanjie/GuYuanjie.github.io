@@ -1,149 +1,86 @@
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('searchInput');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.pub-card');
-    const visibleCountEl = document.getElementById('visibleCount');
-    const pubList = document.getElementById('publicationList');
-    
-    if (!searchInput || cards.length === 0) return;
-    
-    let activeFilter = 'all';
-    let searchQuery = '';
-    
-    // 创建空状态元素
-    let noResultsEl = document.createElement('div');
-    noResultsEl.className = 'no-results';
-    noResultsEl.innerHTML = `
-        <i class="fas fa-search"></i>
-        <h3>No publications found</h3>
-        <p>Try adjusting your search or filter</p>
-    `;
-    pubList.appendChild(noResultsEl);
-    
-    // 搜索功能
-    searchInput.addEventListener('input', function(e) {
-        searchQuery = e.target.value.toLowerCase().trim();
-        filterPublications();
-    });
-    
-    // 筛选功能
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            activeFilter = this.getAttribute('data-filter');
-            filterPublications();
-        });
-    });
-    
-    // 综合筛选函数
-    function filterPublications() {
-        let visibleCount = 0;
-        
-        cards.forEach(card => {
-            const year = card.getAttribute('data-year');
-            const type = card.getAttribute('data-type');
-            const tags = card.getAttribute('data-tags') || '';
-            const authors = card.getAttribute('data-authors') || '';
-            const venue = card.getAttribute('data-venue') || '';
-            const title = card.getAttribute('data-title') || '';
-            const searchData = card.getAttribute('data-search') || '';
-            
-            // 检查筛选条件
-            let matchesFilter = false;
-            if (activeFilter === 'all') {
-                matchesFilter = true;
-            } else if (activeFilter === 'selected') {
-                matchesFilter = tags.includes('selected');
-            } else if (activeFilter === year) {
-                matchesFilter = true;
-            } else if (activeFilter === type) {
-                matchesFilter = true;
-            } else {
-                matchesFilter = tags.includes(activeFilter);
-            }
-            
-            // 检查搜索条件
-            let matchesSearch = true;
-            if (searchQuery) {
-                const combinedText = [
-                    title,
-                    authors,
-                    venue,
-                    searchData,
-                    card.querySelector('.pub-authors')?.textContent || '',
-                    card.querySelector('.pub-venue')?.textContent || ''
-                ].join(' ').toLowerCase();
-                
-                matchesSearch = combinedText.includes(searchQuery);
-            }
-            
-            // 显示/隐藏卡片
-            if (matchesFilter && matchesSearch) {
-                card.style.display = 'block';
-                card.classList.remove('hidden');
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-                card.classList.add('hidden');
-            }
-        });
-        
-        // 更新计数
-        if (visibleCountEl) {
-            visibleCountEl.textContent = visibleCount;
-        }
-        
-        // 显示/隐藏空状态
-        if (visibleCount === 0) {
-            noResultsEl.classList.add('show');
-        } else {
-            noResultsEl.classList.remove('show');
-        }
-        
-        console.log('Filter applied:', {
-            activeFilter,
-            searchQuery,
-            visibleCount,
-            totalCards: cards.length
-        });
+(() => {
+  const list = document.getElementById('publication-list');
+  const controls = document.querySelector('.pub-controls');
+  const search = document.getElementById('publication-query');
+  const count = document.getElementById('publication-count');
+  const cards = [...list.querySelectorAll('.pub-card')].map(card => {
+    const fields = [card.dataset.doi, card.dataset.keywords, ...['.pub-context', 'h2', '.pub-authors', '.pub-venue'].map(selector => card.querySelector(selector).textContent)];
+    return {card, text: fields.join(' ').toLowerCase()};
+  });
+  let filter = 'all';
+  const resources = new Set();
+  const buttons = [...controls.querySelectorAll('button[data-filter]')];
+  const resourceButtons = [...controls.querySelectorAll('button[data-resource]')];
+  function update() {
+    const query = search.value.trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\/|^doi:\s*/i, '');
+    let visible = 0;
+    for (const {card, text} of cards) {
+      const {year, selected, kind} = card.dataset;
+      const matches = filter === 'all' || filter === year || (filter === 'selected' && selected === 'true') || (filter === 'preprint' && kind === 'preprint');
+      const hasResources = [...resources].every(key => card.dataset[key] === 'true');
+      card.hidden = !(matches && hasResources && text.includes(query));
+      if (!card.hidden) visible++;
     }
-    
-    // 初始化
-    filterPublications();
-});
-
-// BibTeX 复制功能
-window.copyBibtex = function(id) {
-    const container = document.getElementById(id);
-    if (!container) return;
-    
-    const code = container.querySelector('.code-content').textContent;
-    const feedback = container.querySelector('.copy-feedback');
-    
-    navigator.clipboard.writeText(code).then(() => {
-        feedback.style.display = 'block';
-        setTimeout(() => {
-            feedback.style.display = 'none';
-        }, 2000);
-    }).catch(err => {
-        console.error('Failed to copy:', err);
-        alert('Failed to copy to clipboard. Please select and copy manually.');
-    });
-}
-
-// BibTeX 切换显示
-window.toggleBibtex = function(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    
-    if (el.classList.contains('show')) {
-        el.classList.remove('show');
-        setTimeout(() => el.style.display = 'none', 300);
-    } else {
-        el.style.display = 'block';
-        setTimeout(() => el.classList.add('show'), 10);
+    count.textContent = visible;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    for (const button of resourceButtons) button.setAttribute('aria-pressed', String(resources.has(button.dataset.resource)));
+  }
+  function readURL() {
+    const params = new URLSearchParams(location.search);
+    filter = buttons.some(button => button.dataset.filter === params.get('filter')) ? params.get('filter') : 'all';
+    search.value = params.get('q') || '';
+    resources.clear();
+    const requested = (params.get('resources') || '').split(',');
+    for (const button of resourceButtons) {
+      if (requested.includes(button.dataset.resource)) resources.add(button.dataset.resource);
     }
-}
+    update();
+  }
+  function changeFilters() {
+    const url = new URL(location.href);
+    const values = { filter: filter === 'all' ? '' : filter, resources: [...resources].sort().join(','), q: search.value.trim() };
+    for (const [key, value] of Object.entries(values)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+    update();
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      if (filter === 'all') resources.clear();
+      changeFilters();
+    });
+  }
+  for (const button of resourceButtons) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.resource;
+      if (resources.has(key)) resources.delete(key);
+      else resources.add(key);
+      changeFilters();
+    });
+  }
+  search.addEventListener('input', changeFilters);
+  window.addEventListener('popstate', readURL);
+  readURL();
+  controls.hidden = false;
+  if (navigator.clipboard) {
+    for (const button of list.querySelectorAll('.pub-copy')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const text = button.closest('details').querySelector('code').textContent;
+        const status = button.nextElementSibling;
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = ' Copied.';
+        } catch {
+          status.textContent = ' Select the citation to copy it.';
+        }
+      });
+    }
+  }
+})();
 </script>

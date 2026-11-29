@@ -1,0 +1,37 @@
+{{ $script := resources.Get "js/valid-compare.js" | minify | fingerprint }}
+<figure class="valid-compare">
+  <div class="valid-exhibit">
+    <div class="valid-legend" aria-hidden="true"><span>VALID</span><span>Raw</span></div>
+    <div class="valid-stage">
+      <img class="valid-result nozoom" width="339" height="339" decoding="async" loading="lazy"
+        src="{{ "images/research/valid-740-result.webp" | relURL }}" alt="VALID-denoised three-photon section at 740 µm depth.">
+      <img class="valid-raw nozoom" width="339" height="339" decoding="async" loading="lazy"
+        src="{{ "images/research/valid-740-raw.webp" | relURL }}" alt="Raw three-photon section of the same field at 740 µm depth.">
+      <span class="valid-divider" aria-hidden="true" hidden><span>‹ ›</span></span>
+      <input class="valid-swipe" hidden type="range" min="0" max="100" value="50" step="1"
+        aria-label="Reveal VALID-denoised image" aria-valuetext="50% VALID, 50% raw">
+    </div>
+  </div>
+  <figcaption>
+    <h3>Compare cortical depths</h3>
+    <p>These axial sections show blood vessels in red, neurons in green and third-harmonic signals in gray. Each pair shares the same field of view. The scale bar on the raw section is 50 µm.</p>
+    <div class="valid-controls" hidden>
+      <label>Cortical depth
+        <select>
+          {{ range slice 48 572 740 }}<option value="{{ . }}"{{ if eq . 740 }} selected{{ end }}
+            data-result="{{ printf "images/research/valid-%d-result.webp" . | relURL }}"
+            data-raw="{{ printf "images/research/valid-%d-raw.webp" . | relURL }}">{{ . }} µm</option>{{ end }}
+        </select>
+      </label>
+      <p>Drag the divider or use the arrow keys to compare.</p>
+      <div class="valid-presets" role="group" aria-label="Image comparison view">
+        <button type="button" data-value="0" aria-pressed="false">Raw</button>
+        <button type="button" data-value="50" aria-pressed="true">Split</button>
+        <button type="button" data-value="100" aria-pressed="false">VALID</button>
+      </div>
+      <span class="valid-status" role="status"></span>
+    </div>
+    <p class="valid-credit">Cropped from <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13082324.1/PMC13082324.1.pdf#page=5">Fig. 2F</a>, Gu, Wang et al., <i>Science Advances</i> (2026), with the published colors and intensity mapping. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+  </figcaption>
+</figure>
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

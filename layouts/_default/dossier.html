@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <article class="dossier dossier-{{ .Section }}">
+    <header class="dossier-lead">
+      <div class="ui-page-head"><h1>{{ if eq .Section "aboutme" }}{{ .Title | htmlEscape | replaceRE " ([(][^)]+[)])$" " <small lang=\"zh-Hans\">$1</small>" | safeHTML }}{{ else }}{{ .Title }}{{ end }}</h1></div>
+      <div class="dossier-intro">{{ .Summary }}</div>
+    </header>
+    <div class="dossier-body">{{ .ContentWithoutSummary }}</div>
+    {{ if ne .Params.showSharingLinks false }}
+      <footer class="ui-share">{{ partial "sharing-links.html" . }}</footer>
+    {{ end }}
+  </article>
+{{ end }}

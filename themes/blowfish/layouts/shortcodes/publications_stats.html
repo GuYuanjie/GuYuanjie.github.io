@@ -1,23 +1,26 @@
-{{ $total := .Get "total" | default "15" }}
-{{ $first := .Get "first" | default "3" }}
-{{ $impact := .Get "impact" | default "24.3" }}
-{{ $citations := .Get "citations" | default "50+" }}
-
-<div class="stats-grid">
-    <div class="stat-item">
-        <h4 class="stat-number">{{ $total }}</h4>
-        <p class="stat-label">Total Papers</p>
-    </div>
-    <div class="stat-item">
-        <h4 class="stat-number">{{ $first }}</h4>
-        <p class="stat-label">First Author</p>
-    </div>
-    <div class="stat-item">
-        <h4 class="stat-number">{{ $impact }}</h4>
-        <p class="stat-label">Total Impact</p>
-    </div>
-    <div class="stat-item">
-        <h4 class="stat-number">{{ $citations }}</h4>
-        <p class="stat-label">Citations</p>
-    </div>
+{{ $papers := site.Data.publications }}
+{{ $conferences := len (where $papers "kind" "Conference paper") }}
+{{ $preprints := len (where $papers "kind" "Preprint") }}
+<div class="pub-summary">
+  {{ with site.Data.scholar_snapshot }}
+    <section aria-labelledby="scholar-metrics">
+      <h2 id="scholar-metrics">Google Scholar metrics</h2>
+      <ul class="pub-counts">
+        <li><strong>{{ .citations }}</strong> citations</li>
+        <li>h-index <strong>{{ .h_index }}</strong></li>
+        <li>i10-index <strong>{{ .i10_index }}</strong></li>
+      </ul>
+    </section>
+  {{ end }}
+  <section aria-labelledby="works-listed">
+    <h2 id="works-listed">Works listed here</h2>
+    <ul class="pub-counts">
+      <li><strong>{{ sub (sub (len $papers) $conferences) $preprints }}</strong> journal publications</li>
+      <li><strong>{{ $conferences }}</strong> conference {{ cond (eq $conferences 1) "paper" "papers" }}</li>
+      <li><strong>{{ $preprints }}</strong> preprints</li>
+    </ul>
+  </section>
 </div>
+{{ with site.Data.scholar_snapshot }}
+  <p class="pub-snapshot"><a href="{{ .profile }}">Profile snapshot</a> supplied {{ time.Format "2 January 2006" .supplied }}. Citation counts shown below come from this snapshot.</p>
+{{ end }}

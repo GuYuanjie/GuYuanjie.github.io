@@ -1,0 +1,23 @@
+{{- $entries := slice -}}
+{{- range site.Pages -}}
+  {{- if not .Params.excludeFromSearch -}}
+    {{- $content := .Content | replaceRE "(?is)<(script|style)\\b[^>]*>.*?</(script|style)>" " " | plainify -}}
+    {{- if eq .Section "publication" }}{{ $content = .Description }}{{ end -}}
+    {{- $entries = $entries | append (dict "type" "page" "title" .Title "permalink" .RelPermalink "summary" (.Description | default (.Summary | plainify)) "content" $content "externalUrl" .Params.externalUrl) -}}
+  {{- end -}}
+{{- end -}}
+{{- $byDOI := dict -}}
+{{- range site.Data.research_figures -}}
+  {{- $topic := site.GetPage (printf "/research/%s" .topic) -}}
+  {{- $byDOI = merge $byDOI (dict (lower .doi) (dict "title" (.project | default .title) "url" (printf "%s#%s" $topic.RelPermalink .anchor) "topic" $topic.Title "summary" .title)) -}}
+{{- end -}}
+{{- $publications := site.GetPage "/publication" -}}
+{{- range site.Data.publications -}}
+  {{- $entry := dict "type" "paper" "title" .title "venue" .venue "year" .year "doi" .doi "authors" (delimit .authors ", ") "keywords" .keywords "permalink" (printf "%s#%s" $publications.RelPermalink .key) "paper" (printf "https://doi.org/%s" .doi) "code" .code "data" .data -}}
+  {{- with index $byDOI (lower .doi) -}}
+    {{- $entry = merge $entry (dict "alias" .title) -}}
+    {{- $entries = $entries | append (dict "type" "project" "title" .title "permalink" .url "summary" .summary "section" .topic "paper" $entry.permalink "code" $entry.code "data" $entry.data) -}}
+  {{- end -}}
+  {{- $entries = $entries | append $entry -}}
+{{- end -}}
+{{- $entries | jsonify -}}

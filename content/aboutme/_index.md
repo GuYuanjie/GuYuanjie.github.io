@@ -1,77 +1,44 @@
 ---
-description: "Ph.D. Candidate @ Fudan University | AI & Computational Imaging"
-layout: "simple"
-draft: false
-fullWidth: true 
-showDate: false
-showReadingTime: false
+title: "Yuanjie Gu (谷元杰)"
+description: "Biography, education, projects and service of Yuanjie Gu."
+layout: "profile"
+role: "Ph.D. candidate in biomedical engineering"
 ---
 
-{{< typeit tag="h1" speed=40 >}}
-👋 Hello, I'm Yuanjie Gu (谷元杰)
-{{< /typeit >}}
+## Biography
 
+I am a Ph.D. candidate at Fudan University’s College of Biomedical Engineering, with joint training at Tsinghua University. I joined Alibaba DAMO Academy as a research intern in April 2026.
 
-<div class="flex flex-wrap gap-3 justify-start mb-10">
-  <a href="#-education" class="px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-primary-100 dark:hover:bg-primary-900 text-neutral-700 dark:text-neutral-300 transition-colors text-sm font-medium no-underline">
-    🎓 Education
-  </a>
-  <a href="#-research-interests" class="px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-primary-100 dark:hover:bg-primary-900 text-neutral-700 dark:text-neutral-300 transition-colors text-sm font-medium no-underline">
-    🚀 Research Interests
-  </a>
-  <a href="#-research-projects" class="px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-primary-100 dark:hover:bg-primary-900 text-neutral-700 dark:text-neutral-300 transition-colors text-sm font-medium no-underline">
-    🔬 Research Projects
-  </a>
-  <a href="#-honors" class="px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-primary-100 dark:hover:bg-primary-900 text-neutral-700 dark:text-neutral-300 transition-colors text-sm font-medium no-underline">
-    🏆 Honors
-  </a>
-  <a href="#-professional-services" class="px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-primary-100 dark:hover:bg-primary-900 text-neutral-700 dark:text-neutral-300 transition-colors text-sm font-medium no-underline">
-    🛠 Professional Services
-  </a>
-</div>
+My work starts with what an optical instrument can actually measure. In fluorescence microscopy, a short exposure captures fast changes but leaves few photons per frame. I develop self-supervised methods that learn from the noisy measurements themselves. I also study how these signals can support [closed-loop neural interfaces]({{< relref "/research/all-optical-neuromodulation" >}}) and how optical measurements can help characterize disease.
 
-{{< lead >}}
-**"Exploring the intersection of Intelligence and Vision to Biomedical Engineering."**
-{{< /lead >}}
+<!--more-->
 
+## Education
 
----
+2023–present
+: **Fudan University.** Ph.D. candidate in biomedical engineering. My joint training at Tsinghua University is in the Department of Psychological and Cognitive Sciences.
 
-### 🎓 Education
-- **Ph.D. in Biomedical Engineering** (2023 – Present)  
-  **Fudan University**, College of Biomedical Engineering.  
-  *Visiting Scholar at Tsinghua University.*
-- **M.S. in Optical Engineering** (2020 – 2023)  
-  **Jiangnan University**, Dept. of Optoelectronic Information Science and Engineering.
-- **B.S. in Computer Science** (2016 – 2020)  
-  **China University of Petroleum (Beijing)**, Dept. of Computer Science.
+2020–2023
+: **Jiangnan University.** Master’s degree. My research included light-field refocusing and low-excitation fluorescence microscopy.
 
----
+2016–2020
+: **China University of Petroleum (Beijing), Karamay.** Bachelor’s degree.
 
-### 🚀 Research Interests
-- **Computational Imaging:** Generative foundation models for microscopy.
-- **Intelligent All-optical BCI:** Closed-loop all-optical neuro-modulation systems.
-- **Intelligent auxiliary diagnosis:** Diagnosis of diseases with AI-assisted image analysis.
+## Research projects
 
----
+Intelligent Frameworks for All-optical Closed-loop Neuromodulation
+: **Principal investigator, 2026–2028.** Supported by the National Natural Science Foundation of China (625B2053). [Project background]({{< relref "/research/all-optical-neuromodulation" >}}#from-optical-readout-to-feedback)
 
-### 🔬 Research Projects
-- **Principal Investigator (PI)** | *2026 – 2028*  
-  **National Natural Science Foundation of China (NSFC)**: "Intelligent Frameworks for All-optical Closed-loop Neuromodulation".
-- **Project Backbone** | *2026 – 2027*  
-  **Alibaba DAMO Air Project**: "Generalizable Foundation Models for Biomedical Image Enhancement", joint initiative with Tsinghua University.
+Generalizable Foundation Models for Biomedical Image Enhancement
+: **Project team member, 2026–2027.** A collaboration between Alibaba DAMO Academy and Tsinghua University. [Related perspective on microscopy foundation models](https://doi.org/10.1038/s44303-026-00200-8)
 
----
+## Honors
 
-### 🏆 Honors
-- 🏅 **National Scholarship** for Doctoral Students (Highest Honor), 2025.
-- 🚀 **Young Elite Scientists Sponsorship Program by CAST**, Selected by CAST (China Association for Science and Technology), 2024.
-- 🧬 **CSHL (Asia) Scholar**, Selected for Neural Data Analysis Summer School, 2024.
-- 🥇 **Gold Medal**, China International College Students' Innovation Competition (Shanghai), 2024.
+- National Scholarship for Doctoral Students, 2025
+- Young Elite Scientists Sponsorship Program for doctoral students, China Association for Science and Technology
+- CSHL Asia Scholar, Neural Data Analysis Summer School, 2024
+- Gold Medal, China International College Students’ Innovation Competition (Shanghai), 2024
 
----
+## Professional service
 
-### 🛠 Professional Services
-- ✍️ **Editorial Board:** Youth Editorial Board Member of *Advanced Technology in Neuroscience* and *Chinese Clinical Medicine*.
-- 🔍 **Peer Reviewer:** *IEEE TIM*, *Artificial Intelligence in Medicine*, *Biomedical Signal Processing and Control*.
-- 📖 **Scientific Editor:** Part-time Scientific Editor at *China Laser Press*.
+I serve on the youth editorial boards of *Advanced Technology in Neuroscience* and *Chinese Clinical Medicine*, and as a part-time scientific editor at China Laser Press. I have reviewed for *IEEE Transactions on Instrumentation and Measurement*, *Artificial Intelligence in Medicine*, and *Biomedical Signal Processing and Control*.

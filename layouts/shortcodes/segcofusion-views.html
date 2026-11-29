@@ -1,0 +1,35 @@
+{{- $figure := site.Data.research_figures.segcofusion -}}
+{{- $full := printf "images/research/%s" $figure.image | relURL -}}
+{{- $group := printf "segco-planes-%d" .Ordinal -}}
+{{- $planes := slice
+  (dict "plane" "axial" "name" "Axial" "description" "Both predictions mark the same region beside the ventricle. Compare the inner and outer portions of the overlay." "alt" "Axial fused MRI and two predictions. The same lateral region contains different distributions of the colored labels.")
+  (dict "plane" "coronal" "name" "Coronal" "description" "Compare the upper marked region and the smaller, separate region below it in the two predictions." "alt" "Coronal fused MRI and two predictions. Two separated regions are marked in one hemisphere; the boundaries and labels differ.")
+  (dict "plane" "sagittal" "name" "Sagittal" "description" "Follow the lower part of the slice across the three columns. The right-hand prediction marks a wider area here." "alt" "Sagittal fused MRI and two predictions. Both mark an upper region; the right-hand prediction also outlines a larger region lower in the slice.")
+-}}
+<figure class="segco-views">
+  <fieldset>
+    <legend>Compare MRI planes</legend>
+    <p class="segco-intro">One case from the UNETR++ group in the paper. Use the fused MRI as a reference when comparing the two segmentation results.</p>
+    {{ range $i, $view := $planes }}
+      <input type="radio" class="segco-choice" id="{{ $group }}-{{ $view.plane }}" name="{{ $group }}" value="{{ $view.plane }}" aria-controls="{{ $group }}-panel-{{ $view.plane }}"{{ if eq $i 0 }} checked{{ end }}>
+      <label for="{{ $group }}-{{ $view.plane }}">{{ $view.name }}</label>
+    {{ end }}
+    <div class="segco-stage">
+      <div class="segco-columns">
+        <span>Fused MRI</span><span>UNETR++</span><span>UNETR++ with SegCoFusion</span>
+      </div>
+      {{ range $planes }}
+        <div class="segco-plane" data-plane="{{ .plane }}" id="{{ $group }}-panel-{{ .plane }}">
+          {{ $image := printf "images/research/segcofusion-%s.png" .plane }}
+          {{ $size := images.Config (printf "static/%s" $image) }}
+          <img class="nozoom" src="{{ $image | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+          <p class="segco-guide">{{ .description }}</p>
+        </div>
+      {{ end }}
+    </div>
+  </fieldset>
+  <figcaption>
+    <a href="{{ $full }}">Open full figure</a> · {{ $figure.authors }},
+    <a href="https://doi.org/{{ $figure.doi }}"><cite>{{ $figure.journal }}</cite> ({{ $figure.year }}), Fig. {{ $figure.figure }}</a>{{ with $figure.source }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}.
+  </figcaption>
+</figure>

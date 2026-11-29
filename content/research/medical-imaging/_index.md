@@ -1,27 +1,32 @@
 ---
-title: "AI‑assisted Medical Imaging & Diagnostics"
-description: "AI pipelines for image enhancement and automated analysis in clinical applications."
-layout: "simple"
-showTableOfContents: false
+title: "Intelligent Healthcare"
+nativeTitle: "智能医疗"
+layout: direction
+weight: 30
+overviewAnchor: ai-assisted-medical-imaging-and-diagnostics
+description: "I work with collaborators to map tumor boundaries on MRI, characterize skin lesions with optical scans, and improve handheld retinal photographs."
+illustration:
+  file: intelligent-healthcare.webp
+  alt: "A clinician examining a medical scan with a lesion outlined on the monitor."
+relatedWork: segcofusion
+selectedPapers:
+  - "10.1109/jbhi.2023.3318131"
+  - "10.1038/s41746-025-01634-x"
+  - "10.1109/tim.2024.3522633"
 ---
 
-{{< lead >}}
-Building AI pipelines that enhance diagnostic imaging quality and enable reliable automated analysis for clinical use.
-{{< /lead >}}
+## SegCoFusion · Multimodal MRI {#segcofusion}
 
----
+Different MRI sequences reveal different features of a tumor. SegCoFusion combines those views while outlining the lesion. Features learned during segmentation guide the fusion step so that lesion detail is retained. [Read the SegCoFusion paper](https://doi.org/10.1109/jbhi.2023.3318131).
 
-### Overview
-Work includes unpaired learning for handheld fundus photography enhancement and joint learning systems for lesion detection using optical imaging features. Emphasis is on improving downstream diagnostic performance and robustness in real clinical scenarios.
+{{< segcofusion-views >}}
 
-### Key projects
-- Automated enhancement for handheld fundus photography via unpaired learning.
-- Joint learning for automated diagnosis of non‑melanoma skin cancer using optical attenuation features.
+## Optical attenuation in skin lesions {#skin-oct}
 
-### Representative publications
-- "Automated Enhanced Handheld Fundus Photography via Unpaired Learning" (IEEE Trans. Instrum. Meas., 2025)
-- "Automated Diagnosis of Non‑Melanoma Skin Cancer: A Joint Learning Approach Using Optical Attenuation Coefficients" (npj Digital Medicine, 2025)
+In a study of skin lesions, we measured how quickly the optical coherence tomography (OCT) signal decays with depth. We combined maps of that attenuation with its statistical distribution to distinguish actinic keratosis, basal cell carcinoma and normal skin. Biopsy findings provided the reference diagnoses for the lesions. [Read the OCT study](https://doi.org/10.1038/s41746-025-01634-x).
 
----
+{{< research-figure "skin" >}}
 
-If you want code, data, or preprints related to these projects, please reach out — I can share where available for collaboration and reproducibility.
+## Handheld retinal photography {#handheld-retinal-photography}
+
+Portable fundus cameras can photograph the retina at the bedside, but uneven illumination can obscure detail. HFP-DUCE first assesses image quality, then enhances low-quality photographs with a lightweight model trained on unpaired images. [Read the handheld imaging study](https://doi.org/10.1109/tim.2024.3522633).

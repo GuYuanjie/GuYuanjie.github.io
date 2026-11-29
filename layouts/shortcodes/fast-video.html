@@ -1,0 +1,42 @@
+{{- $titleID := printf "fast-movie-%d" .Ordinal -}}
+<figure class="fast-movie" aria-labelledby="{{ $titleID }}">
+  <video controls playsinline preload="none" width="1920" height="1080"
+    aria-labelledby="{{ $titleID }}" aria-describedby="{{ $titleID }}-description"
+    poster="{{ "images/research/fast-voltage-poster.webp" | relURL }}">
+    <source src="{{ "media/fast-voltage.mp4" | relURL }}" type="video/mp4">
+  </video>
+  <figcaption>
+    <div class="fast-movie-heading">
+      <strong id="{{ $titleID }}">Single-neuron voltage imaging</strong>
+      <div class="fast-movie-steps" role="group" aria-label="Step through the published movie" hidden>
+        <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous frame</button>
+        <button type="button" data-step="1">Next frame <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <p id="{{ $titleID }}-description">The top trace is a simultaneous patch-clamp recording. Below it are the optical traces from the raw and FAST-denoised images. The authors present the 1,000 Hz recording in 32× slow motion.</p>
+    <p class="fast-movie-credit">Wang, Gu et al., <a href="https://doi.org/10.1038/s41467-025-64681-8"><cite>Nature Communications</cite> (2025)</a> · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12552699.1/41467_2025_64681_MOESM5_ESM.mp4">Original supplementary video 3</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </figcaption>
+</figure>
+<script>
+  (() => {
+    const figure = document.currentScript.previousElementSibling;
+    const movie = figure.querySelector("video");
+    const steps = figure.querySelector(".fast-movie-steps");
+    // The published MP4 has a constant video frame rate of 60 fps.
+    const fps = 60;
+    function enableSteps() {
+      if (Number.isFinite(movie.duration)) steps.hidden = false;
+    }
+    movie.addEventListener("loadedmetadata", enableSteps);
+    enableSteps();
+    steps.addEventListener("click", event => {
+      const button = event.target.closest("button[data-step]");
+      if (!button || !Number.isFinite(movie.duration)) return;
+      movie.pause();
+      const current = Math.floor(movie.currentTime * fps);
+      const last = Math.round(movie.duration * fps) - 1;
+      const next = Math.max(0, Math.min(last, Math.min(current, last) + Number(button.dataset.step)));
+      movie.currentTime = (next + 0.5) / fps;
+    });
+  })();
+</script>

@@ -1,0 +1,239 @@
+.pub-page {
+  color: var(--ui-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pub-content > p:first-child {
+  margin: .55rem 0 1.1rem;
+  color: var(--ui-muted);
+  font-size: .92rem;
+}
+.pub-content > p:first-child a,
+.pub-snapshot a {
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.pub-content > p:first-child a { font-weight: 600; }
+.pub-summary {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  padding-block: .6rem .45rem;
+}
+.pub-summary h2,
+.pub-search label {
+  margin: 0;
+  font-size: .97rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pub-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pub-counts li {
+  display: grid;
+  align-content: start;
+  gap: .12rem;
+  color: var(--ui-muted);
+  font-size: .81rem;
+  line-height: 1.35;
+}
+.pub-counts strong {
+  grid-row: 1;
+  color: var(--ui-ink);
+  font-size: clamp(1.45rem, 2.55vw, 2.05rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.pub-snapshot,
+.pub-result,
+.pub-legend {
+  color: var(--ui-muted);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.pub-snapshot { margin: .65rem 0 1.6rem; }
+.pub-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem 1rem;
+}
+.pub-search {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(10rem, 1fr);
+  gap: 1rem;
+}
+.pub-input {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--ui-line);
+  border-radius: .35rem;
+  color: var(--ui-muted);
+  cursor: text;
+}
+.pub-input input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.55rem;
+  border: 0;
+  padding: .4rem 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ui-ink);
+  font: inherit;
+  font-size: .94rem;
+}
+.pub-input input::placeholder { color: var(--ui-muted); opacity: .9; }
+.pub-input:focus-within {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+.pub-input input:focus { outline: 0; box-shadow: none; }
+.pub-filters, .pub-filter-set, .pub-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pub-filters { gap: .3rem 1.25rem; }
+.pub-filter-set { gap: .18rem; }
+.pub-filters button,
+.pub-actions a,
+.pub-bib summary,
+.pub-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  border-radius: .28rem;
+  color: var(--ui-accent);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.pub-filters button {
+  min-height: 2rem;
+  padding: .26rem .6rem;
+  color: var(--ui-muted);
+}
+.pub-filters button:hover, .pub-actions a:hover, .pub-bib summary:hover, .pub-copy:hover {
+  background: var(--ui-soft);
+  color: var(--ui-ink);
+}
+.pub-filters button[aria-pressed="true"] {
+  background: var(--ui-accent);
+  color: var(--ui-surface);
+}
+.pub-result { margin: 0; white-space: nowrap; }
+.pub-legend { margin: .65rem 0 1.15rem; }
+#publication-list {
+  display: grid;
+  gap: clamp(1.4rem, 2.65vw, 2.15rem);
+}
+.pub-card {
+  display: grid;
+  grid-template-columns: clamp(7rem, 15%, 9rem) minmax(0, 1fr);
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  scroll-margin-top: 5.2rem;
+}
+.pub-controls[hidden], .pub-card[hidden], .pub-copy[hidden] { display: none; }
+.pub-context {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .23rem;
+  color: var(--ui-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+.pub-year {
+  margin-bottom: .1rem;
+  color: var(--ui-accent);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.pub-record { min-width: 0; }
+.pub-record h2 {
+  margin: 0 0 .3rem;
+  font-size: clamp(1.07rem, 1.65vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -.015em;
+}
+.pub-record h2 a { color: inherit; text-decoration: none; }
+.pub-record h2 a:hover {
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .13em;
+}
+.pub-authors, .pub-venue {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.pub-authors strong, .pub-venue { color: var(--ui-ink); }
+.pub-venue { margin-top: .16rem; }
+.pub-actions {
+  gap: .14rem .2rem;
+  margin: .45rem 0 0 -.46rem;
+}
+.pub-actions a, .pub-bib summary, .pub-copy {
+  min-height: 1.85rem;
+  padding: .24rem .46rem;
+  text-decoration: none;
+}
+.pub-bib summary {
+  width: fit-content;
+  list-style: none;
+}
+.pub-bib summary::-webkit-details-marker { display: none; }
+.pub-bib summary .icon { font-size: .63rem; }
+.pub-bib[open] { flex-basis: 100%; min-width: 0; }
+.pub-bib[open] summary .icon { transform: rotate(180deg); }
+.pub-bib pre {
+  margin: .35rem 0 .4rem .46rem;
+  padding: .75rem;
+  border-radius: .35rem;
+  background: var(--ui-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.pub-bib .pub-copy {
+  margin-inline-start: .46rem;
+  background: var(--ui-soft);
+}
+.pub-bib [role="status"] { margin-inline-start: .4rem; font-size: .83rem; }
+.pub-content :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+.pub-footer { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+@media (max-width: 44rem) {
+  .pub-summary { grid-template-columns: 1fr; gap: 1.35rem; }
+  .pub-counts { grid-template-columns: 1.2fr 1fr .8fr; }
+  .pub-controls { grid-template-columns: 1fr; gap: .45rem; }
+  .pub-search { grid-template-columns: 1fr; gap: .4rem; }
+  .pub-filters { gap: .2rem .85rem; }
+  .pub-filters button { min-height: 2.2rem; }
+  .pub-card { grid-template-columns: 1fr; row-gap: .45rem; }
+  .pub-context { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; }
+  .pub-year { margin-bottom: 0; font-size: 1rem; }
+  .pub-actions a, .pub-bib summary { min-height: 2.1rem; }
+}

@@ -1,5 +1,16 @@
 {{ $anchor := anchorize .Anchor }}
-<h{{ .Level }} class="relative group">{{ .Text | safeHTML }}
+{{ $label := "" }}
+{{ if eq .Page.Section "research" }}
+  {{ range site.Home.Params.selectedResearch }}
+    {{ $work := index site.Data.research_figures . }}
+    {{ if eq $work.anchor $anchor }}
+      {{ $label = $work.project | default $work.title }}
+      {{ if not (hasPrefix $.Text $label) }}{{ $label = $.Text }}{{ end }}
+      {{ break }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<h{{ .Level }} class="relative group">{{ if $label }}<span data-project-heading="{{ $anchor }}">{{ $label }}</span>{{ strings.TrimPrefix $label .Text | safeHTML }}{{ else }}{{ .Text | safeHTML }}{{ end }}
     <div id="{{ $anchor }}" class="anchor"></div>
     {{ if .Page.Params.showHeadingAnchors | default (.Page.Site.Params.article.showHeadingAnchors | default true) }}
     <span
