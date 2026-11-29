@@ -2,11 +2,15 @@
 title: "News"
 headless: true
 date: 2025-10-12
-lastmod: 2026-11-16
+lastmod: 2026-11-29
 _build:
   render: never
   list: never
 ---
+
+### November 2026
+
+- I received the National Scholarship for Doctoral Students for the second time.
 
 ### October 2026
 

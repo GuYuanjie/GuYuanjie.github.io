@@ -34,7 +34,7 @@ Generalizable Foundation Models for Biomedical Image Enhancement
 
 ## Honors
 
-- National Scholarship for Doctoral Students, 2025
+- National Scholarship for Doctoral Students, 2025 and 2026
 - Young Elite Scientists Sponsorship Program for doctoral students, China Association for Science and Technology
 - CSHL Asia Scholar, Neural Data Analysis Summer School, 2024
 - Gold Medal, China International College Students’ Innovation Competition (Shanghai), 2024
