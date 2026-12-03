@@ -2,7 +2,7 @@
 title: "News"
 headless: true
 date: 2025-10-12
-lastmod: 2026-11-29
+lastmod: 2026-12-03
 _build:
   render: never
   list: never
@@ -20,7 +20,6 @@ _build:
 ### April 2026
 
 - *Science Advances* published VALID, our method for learning to denoise a three-dimensional optical scan from the scan itself. [Paper](https://doi.org/10.1126/sciadv.ady9194) · [Code](https://github.com/FDU-donglab/VALID)
-- I joined Alibaba DAMO Academy as a research intern.
 
 ### January 2026
 
@@ -30,3 +29,7 @@ _build:
 
 - *Nature Communications* published FAST, our real-time denoiser for high-speed neural imaging. [Paper](https://doi.org/10.1038/s41467-025-64681-8) · [Code](https://github.com/FDU-donglab/FAST)
 - I received the National Scholarship for Doctoral Students.
+
+### 2025
+
+- I joined Alibaba DAMO Academy as a research intern.

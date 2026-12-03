@@ -7,7 +7,7 @@ role: "Ph.D. candidate in biomedical engineering"
 
 ## Biography
 
-I am a Ph.D. candidate at Fudan University’s College of Biomedical Engineering, with joint training at Tsinghua University. I joined Alibaba DAMO Academy as a research intern in April 2026.
+I am a Ph.D. candidate at Fudan University’s College of Biomedical Engineering, with joint training at Tsinghua University. I also work as a research intern at Alibaba DAMO Academy.
 
 My work starts with what an optical instrument can actually measure. In fluorescence microscopy, a short exposure captures fast changes but leaves few photons per frame. I develop self-supervised methods that learn from the noisy measurements themselves. I also study how these signals can support [closed-loop neural interfaces]({{< relref "/research/all-optical-neuromodulation" >}}) and how optical measurements can help characterize disease.
 
@@ -16,7 +16,12 @@ My work starts with what an optical instrument can actually measure. In fluoresc
 ## Education
 
 2023–present
-: **Fudan University.** Ph.D. candidate in biomedical engineering. My joint training at Tsinghua University is in the Department of Psychological and Cognitive Sciences.
+: **Fudan University.** Ph.D. candidate in biomedical engineering.
+
+    - <span class="education-period">2024–present</span> **Tsinghua University**<br>
+      Joint doctoral training in the Department of Psychological and Cognitive Sciences.
+    - <span class="education-period">2025–present</span> **DAMO Academy, Alibaba Group**<br>
+      Research intern.
 
 2020–2023
 : **Jiangnan University.** Master’s degree. My research included light-field refocusing and low-excitation fluorescence microscopy.

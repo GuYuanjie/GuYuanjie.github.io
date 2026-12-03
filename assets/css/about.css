@@ -107,6 +107,7 @@
 .about-records dl { font-size: .97rem; }
 .about-records dd { margin: 0; }
 .about-records #education + dl {
+  --degree-indent: 1rem;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 1.05rem;
@@ -118,7 +119,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-#education + dl dd { position: relative; padding: 0 0 .95rem 1rem; }
+#education + dl dd { position: relative; padding: 0 0 .95rem var(--degree-indent); }
 #education + dl dd:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -141,7 +142,56 @@
   background: var(--ui-accent);
 }
 #education + dl dd:last-child { padding-bottom: 0; }
-#education + dl dd strong { display: block; color: var(--ui-ink); font-size: 1.01rem; }
+#education + dl dd > strong, #education + dl dd > p > strong { display: block; color: var(--ui-ink); font-size: 1.01rem; }
+#education + dl dd > ul {
+  position: relative;
+  margin-block-start: .65rem;
+  padding: 0;
+  list-style: none;
+  font-size: .91rem;
+}
+#education + dl dd > ul::before {
+  content: "";
+  position: absolute;
+  top: .75em;
+  inset-inline-end: 100%;
+  width: var(--degree-indent);
+  border-block-start: 1px solid var(--ui-line);
+}
+#education + dl li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: .9rem;
+}
+#education + dl li:not(:last-child) { padding-block-end: .55rem; }
+#education + dl li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: .75em;
+  inset-inline-start: 0;
+  height: 100%;
+  border-inline-start: 1px solid var(--ui-line);
+}
+#education + dl li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: .75em;
+  inset-inline-start: .5px;
+  transform: translate(-50%, -50%);
+  width: .37rem;
+  height: .37rem;
+  border: 1px solid var(--ui-accent);
+  border-radius: 50%;
+  background: var(--ui-surface);
+}
+.education-period {
+  display: inline-block;
+  margin-inline-end: .38rem;
+  color: var(--ui-muted);
+  font-size: .81rem;
+  font-variant-numeric: tabular-nums;
+}
 #research-projects + dl dt { font-size: 1.04rem; line-height: 1.4; font-weight: 700; }
 #research-projects + dl dd { margin-top: .2rem; }
 #research-projects + dl dd + dt { margin-top: 1.05rem; }
@@ -185,9 +235,8 @@
   .about-intro h2 + p { font-size: 1.06rem; }
 }
 @media (max-width: 27rem) {
-  .about-records #education + dl { column-gap: .7rem; }
+  .about-records #education + dl { --degree-indent: .7rem; column-gap: .7rem; }
   #education + dl dt { font-size: .78rem; }
-  #education + dl dd { padding-inline-start: .7rem; }
 }
 @media print {
   .about-profile { display: block; }
