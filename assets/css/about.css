@@ -87,7 +87,7 @@
 }
 .about-intro p { margin: .65rem 0 0; max-width: 71ch; }
 .about-intro h2 + p { font-size: 1.14rem; line-height: 1.52; }
-.about-intro a, .about-records dd a {
+.about-intro a, .about-records :is(dd, li) a {
   color: var(--ui-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -201,6 +201,14 @@
 .about-records li { padding-inline-start: .12rem; }
 .about-records li + li { margin-top: .35rem; }
 .about-records li::marker { color: var(--ui-accent); font-size: .78em; }
+#professional-service + ul ul {
+  columns: 2 15rem;
+  column-gap: 2rem;
+  margin-block-start: .4rem;
+  color: var(--ui-muted);
+  font-size: .94rem;
+}
+#professional-service + ul ul li { break-inside: avoid; }
 .about-footer {
   display: flex;
   align-items: center;

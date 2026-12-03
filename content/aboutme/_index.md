@@ -46,4 +46,14 @@ Generalizable Foundation Models for Biomedical Image Enhancement
 
 ## Professional service
 
-I serve on the youth editorial boards of *Advanced Technology in Neuroscience* and *Chinese Clinical Medicine*, and as a part-time scientific editor at China Laser Press. I have reviewed for *IEEE Transactions on Instrumentation and Measurement*, *Artificial Intelligence in Medicine*, and *Biomedical Signal Processing and Control*.
+- **Editorial service.** I serve on the youth editorial board of *Advanced Technology in Neuroscience* and as an assistant editor for the *Chinese Journal of Clinical Medicine* (《中国临床医学》).
+- **Conference service.** Area Chair for the Brain-inspired Intelligence workshop at IEEE ICCVIT 2026. [Workshop program](https://www.iccvit.net/workshops-2026-2-2/).
+- **Journal peer review.** I have completed more than 50 independent reviews for international journals. [Selected review records on ORCID](https://orcid.org/0000-0003-3099-8724).
+
+  - *IEEE Transactions on Instrumentation and Measurement*
+  - *Biomedical Signal Processing and Control*
+  - *Photonics Research*
+  - *Artificial Intelligence in Medicine*
+  - *Applied Optics*
+  - *Clinical Cancer Bulletin*
+  - *Computational and Structural Biotechnology Journal*
