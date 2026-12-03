@@ -4,6 +4,7 @@ from main import make_snapshot, parse_profile
 
 
 PROFILE = """
+<div id="gsc_prf_in">Test author</div>
 <table id="gsc_rsb_st"><tbody>
 <tr><td class="gsc_rsb_sc1">Citations</td><td class="gsc_rsb_std">18</td><td class="gsc_rsb_std">7</td></tr>
 <tr><td class="gsc_rsb_sc1">h-index</td><td class="gsc_rsb_std">2</td></tr>

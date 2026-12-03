@@ -29,9 +29,16 @@ def count(text):
 
 def parse_profile(html):
     page = BeautifulSoup(html, "html.parser")
+    if page.select_one("#gsc_prf_in") is None:
+        if page.select_one("#gs_captcha_f, #captcha-form, .g-recaptcha, iframe[src*='recaptcha']"):
+            raise ValueError("Google Scholar returned a verification challenge instead of the profile")
+        title = page.title.get_text(" ", strip=True)[:100] if page.title else "(untitled)"
+        raise ValueError(f"Author profile missing from response (page title: {title!r})")
     more = page.select_one("#gsc_bpf_more")
-    if more is None or not more.has_attr("disabled"):
-        raise ValueError("Scholar did not return a complete, single-page profile")
+    if more is None:
+        raise ValueError("Scholar profile is missing its article pagination control")
+    if not more.has_attr("disabled"):
+        raise ValueError("Additional Scholar result pages remain; use the paginated API provider")
 
     labels = {"Citations": "citations", "h-index": "h_index", "i10-index": "i10_index"}
     metrics = {}
