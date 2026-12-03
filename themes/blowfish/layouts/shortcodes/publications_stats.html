@@ -1,17 +1,20 @@
 {{ $papers := site.Data.publications }}
 {{ $conferences := len (where $papers "kind" "Conference paper") }}
 {{ $preprints := len (where $papers "kind" "Preprint") }}
+{{ $snapshot := site.Data.scholar_snapshot | default dict }}
 <div class="pub-summary">
-  {{ with site.Data.scholar_snapshot }}
-    <section aria-labelledby="scholar-metrics">
-      <h2 id="scholar-metrics">Google Scholar metrics</h2>
+  <section aria-labelledby="scholar-metrics">
+    <h2 id="scholar-metrics">Google Scholar metrics</h2>
+    {{ if and (ne $snapshot.citations nil) (ne $snapshot.h_index nil) (ne $snapshot.i10_index nil) }}
       <ul class="pub-counts">
-        <li><strong>{{ .citations }}</strong> citations</li>
-        <li>h-index <strong>{{ .h_index }}</strong></li>
-        <li>i10-index <strong>{{ .i10_index }}</strong></li>
+        <li><strong>{{ $snapshot.citations }}</strong> citations</li>
+        <li>h-index <strong>{{ $snapshot.h_index }}</strong></li>
+        <li>i10-index <strong>{{ $snapshot.i10_index }}</strong></li>
       </ul>
-    </section>
-  {{ end }}
+    {{ else }}
+      <p class="pub-snapshot">Citation metrics are currently unavailable.</p>
+    {{ end }}
+  </section>
   <section aria-labelledby="works-listed">
     <h2 id="works-listed">Works listed here</h2>
     <ul class="pub-counts">
@@ -21,6 +24,6 @@
     </ul>
   </section>
 </div>
-{{ with site.Data.scholar_snapshot }}
-  <p class="pub-snapshot"><a href="{{ .profile }}">Profile snapshot</a> supplied {{ time.Format "2 January 2006" .supplied }}. Citation counts shown below come from this snapshot.</p>
+{{ with $snapshot }}
+  <p class="pub-snapshot">Citation counts from <a href="{{ .profile }}">Google Scholar</a>{{ with .updated_at | default .supplied }} as of <time datetime="{{ . }}">{{ time.Format "2 January 2006" . }}</time>{{ end }}.</p>
 {{ end }}

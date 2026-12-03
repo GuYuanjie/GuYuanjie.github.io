@@ -5,6 +5,7 @@
   {{ $selectedDOIs = $selectedDOIs | append (index site.Data.research_figures .).doi }}
 {{ end }}
 {{ $author := site.Params.author.name }}
+{{ $citationCounts := (site.Data.scholar_snapshot | default dict).items | default dict }}
 {{ $leadPapers := slice }}
 {{ $otherPapers := slice }}
 {{ range site.Data.publications }}
@@ -29,7 +30,8 @@
     <div class="pub-context">
       <span class="pub-year">{{ .year }}</span>
       <span>{{ .kind }}</span>
-      {{ with index site.Data.scholar_snapshot.items (lower .doi) }}<span>Cited {{ . }} {{ if eq (int .) 1 }}time{{ else }}times{{ end }}</span>{{ end }}
+      {{ $citations := index $citationCounts (lower .doi) }}
+      {{ if ne $citations nil }}<span>Cited {{ $citations }} {{ if eq (int $citations) 1 }}time{{ else }}times{{ end }}</span>{{ end }}
     </div>
     <div class="pub-record">
       <h2><a href="{{ $doiURL }}">{{ .title }}</a></h2>

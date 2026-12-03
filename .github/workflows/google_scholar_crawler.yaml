@@ -1,30 +1,70 @@
-name: Get Citation Data
+name: Refresh Google Scholar metrics
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  schedule:
+    - cron: '23 1 * * *' # 09:23 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/google_scholar_crawler.yaml
+      - google_scholar_crawler/**
+      - data/publications.json
+
+permissions: {}
+
+concurrency:
+  group: scholar-refresh
+  cancel-in-progress: false
 
 jobs:
-  build:
+  refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v2
-    - name: Install Reqs
-      run: |
-        sudo apt-get install python3-setuptools
-    - name: Run
-      run: |
-        cd ./google_scholar_crawler
-        pip3 install -r requirements.txt
-        python3 main.py
-        cd ./results
-        git init
-        git config --local user.email "1982301947@qq.com"
-        git config --local user.name "${GITHUB_ACTOR}"
-        export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-        git add *.json
-        git commit -m "Updated Citation Data"
-        git push "${remote_repo}" HEAD:google-scholar-stats --force
-      env: 
-        GOOGLE_SCHOLAR_ID: Rwo6E8YAAAAJ
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install crawler dependencies
+        run: python -m pip install -r google_scholar_crawler/requirements.txt
+      - name: Check Scholar parsing and publication matching
+        run: python -m unittest discover -s google_scholar_crawler
+      - name: Prepare snapshot branch and load last successful refresh
+        run: |
+          cache="$RUNNER_TEMP/scholar-cache"
+          if git show-ref --verify --quiet refs/remotes/origin/google-scholar-stats; then
+            git worktree add --detach "$cache" refs/remotes/origin/google-scholar-stats
+            if [[ -f "$cache/scholar_snapshot.json" ]]; then
+              cp "$cache/scholar_snapshot.json" data/scholar_snapshot.json
+            fi
+          else
+            git worktree add --orphan -b google-scholar-stats "$cache"
+          fi
+      - name: Fetch and validate Google Scholar counts
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python google_scholar_crawler/main.py
+      - name: Save successful snapshot
+        run: |
+          cache="$RUNNER_TEMP/scholar-cache"
+          cp data/scholar_snapshot.json "$cache/scholar_snapshot.json"
+          git -C "$cache" add -- scholar_snapshot.json
+          if ! git -C "$cache" diff --cached --quiet; then
+            git -C "$cache" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh Google Scholar metrics"
+            git -C "$cache" push origin HEAD:refs/heads/google-scholar-stats
+          fi
+
+  publish:
+    needs: refresh
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
