@@ -21,7 +21,7 @@ My work starts with what an optical instrument can actually measure. In fluoresc
     - <span class="education-period">2024–present</span> **Tsinghua University**<br>
       Joint doctoral training in the Department of Psychological and Cognitive Sciences.
     - <span class="education-period">2025–present</span> **DAMO Academy, Alibaba Group**<br>
-      Research intern.
+      Medical AI Lab · Research Intern
 
 2020–2023
 : **Jiangnan University.** Master’s degree. My research included light-field refocusing and low-excitation fluorescence microscopy.
